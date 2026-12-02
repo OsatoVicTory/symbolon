@@ -4,6 +4,8 @@
 
 Built for the QoreChain “Build Before Q-Day” fest, **Encrypted Apps** category. Testnet only (`qorechain-diana`, EVM chain 9800).
 
+**Live demo:** [symbolon-zeta.vercel.app](https://symbolon-zeta.vercel.app) · **Network:** QoreChain testnet (`qorechain-diana`, EVM chain id 9800) · **Licence:** MIT
+
 ## 1. What's at stake
 
 In November 2022 LastPass disclosed the theft of more than 25 million users' vaults; researchers later linked thefts from more than 150 people to seed phrases stored there, and a 2025 seizure filing concerns a $150 million theft. A single encrypted copy of a seed phrase is one stolen file away from loss — and encrypted data copied today can be decrypted once quantum computers break today's key exchange.
@@ -95,7 +97,7 @@ QoreChain kits: `@qorechain/qoreseal` (keys, cards, sealing and opening), `@qore
 ## 6. Checks we ran
 
 - **Contracts (27 tests + the template's 2):** every rule of `MlDsaCheck` (length, size, prefix, no key, no proof of possession, wrong algorithm, rotation, forged signature, reverting and inactive precompiles), approval texts against shared vectors, and the registry (cards, guardian rules, sizes, wait, veto, approvals, forged and mismatched signatures, replay, expiry, key pinning). Removing any one of seven checks makes a test fail (break log kept with the project notes).
-- **Web (33 tests):** approval texts, the QoreX wrapper, encrypt/split/rebuild (any two parts, corrupted parts), key files and limits, cards (hash, owner, size), sealing and opening with real QoreSeal keys, recovery key files, refusal messages.
+- **Web (45 tests):** approval texts, the QoreX wrapper, encrypt/split/rebuild (any two parts, corrupted parts), key files and limits, cards (hash, owner, size), sealing and opening with real QoreSeal keys, recovery key files, refusal messages, the check phrase, event-read windows, request states, what the guardian ring and recovery timeline draw, and a stranger's key failing to open sealed shares.
 - **Key tool (3 tests):** key file contents and overwrite protection.
 
 ## 7. What it doesn't do yet
@@ -104,11 +106,21 @@ QoreChain kits: `@qorechain/qoreseal` (keys, cards, sealing and opening), `@qore
 - QoreX doesn't register encryption keys from a website, so guardians use the key tool once.
 - QoreX's EVM lane signs only for accounts imported from MetaMask (coin type 60).
 - 2-of-3 only; the wait is fixed per deployment.
-- The web bundle is large (about 840 kB gzip).
+- The web bundle is large (about 875 kB gzip).
 
 ## 8. Sources and credits
 
-QoreChain (`create-qorechain-dapp`, `@qorechain/qoreseal`, `@qorechain/sdk`, `@qorechain/evm`, `@qorechain/qorex-rainbowkit`, `@qorechain/pqc`), `shamir-secret-sharing` (Privy, Apache-2.0), Hardhat, viem, wagmi, RainbowKit, React, React Router, Vite, Vitest.
+QoreChain (`create-qorechain-dapp`, `@qorechain/qoreseal`, `@qorechain/sdk`, `@qorechain/evm`, `@qorechain/qorex-rainbowkit`, `@qorechain/pqc`), `shamir-secret-sharing` (Privy, Apache-2.0), Hardhat, viem, wagmi, RainbowKit, React, React Router, Vite, Vitest, Tailwind CSS, Radix UI, Lucide.
+
+### Look
+
+The interface is dark and technical: a green-black ground, one signal green for live and verified states, thin borders and monospaced details for anything that came from the chain. Every state uses a colour, an icon and words; text pairs were checked against WCAG 2.2 AA.
+
+- Fonts, self-hosted through Fontsource: **Space Grotesk** (`@fontsource-variable/space-grotesk`, SIL Open Font License 1.1) and **JetBrains Mono** (`@fontsource-variable/jetbrains-mono`, SIL Open Font License 1.1).
+- Icons: **Lucide** (`lucide-react`, ISC).
+- Styling: **Tailwind CSS** (`tailwindcss` and `@tailwindcss/vite`, MIT), with design tokens in `apps/web/src/ui/theme.css`.
+- Accessible dialog: **Radix UI** Dialog (`@radix-ui/react-dialog`, MIT).
+- The look is adapted from “Source — Compute Beyond the Cloud”, a reference design.
 
 ## 9. Licence
 
