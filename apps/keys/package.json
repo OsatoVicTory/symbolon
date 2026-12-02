@@ -1,0 +1,23 @@
+{
+  "name": "keys",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Symbolon key tool: registers a guardian's post-quantum keys and writes their encryption card and key file.",
+  "bin": { "symbolon-keys": "src/cli.ts" },
+  "scripts": {
+    "keys": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --import tsx test/*.test.ts"
+  },
+  "dependencies": {
+    "@cosmjs/stargate": "^0.39.0",
+    "@qorechain/qoreseal": "0.1.0",
+    "@qorechain/sdk": "0.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3"
+  }
+}
