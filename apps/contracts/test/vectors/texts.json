@@ -1,0 +1,29 @@
+{
+  "description": "Guardian approval texts: symbolon-v1|approve|<chainId>|<registry>|<guardian>|<backupId>|<requestId>|<recoveryKeyHash>|<resealedHash>|<nonce>|<expiry>",
+  "approve": [
+    {
+      "chainId": "9800",
+      "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "guardian": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "backupId": "1",
+      "requestId": "0",
+      "recoveryKeyHash": "0xABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+      "resealedHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "nonce": "0",
+      "expiry": "1764633600",
+      "text": "symbolon-v1|approve|9800|0x5fbdb2315678afecb367f032d93f642f64180aa3|0x70997970c51812dc3a010c7d01b50e0d17dc79c8|1|0|0xabababababababababababababababababababababababababababababababab|0x0000000000000000000000000000000000000000000000000000000000000001|0|1764633600"
+    },
+    {
+      "chainId": "31337",
+      "registry": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "guardian": "0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF",
+      "backupId": "12345",
+      "requestId": "7",
+      "recoveryKeyHash": "0x0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF",
+      "resealedHash": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "nonce": "340282366920938463463374607431768211455",
+      "expiry": "4102444800",
+      "text": "symbolon-v1|approve|31337|0xe7f1725e7734ce288f8367e1bb143e90bb3f0512|0xffffffffffffffffffffffffffffffffffffffff|12345|7|0x0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff|340282366920938463463374607431768211455|4102444800"
+    }
+  ]
+}
